@@ -1,0 +1,46 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_headers.c>
+  Header setifempty X-Content-Type-Options "nosniff"
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# Private folders and files. Each private folder also carries its own deny rule.
+<FilesMatch "^(\.|README|.*\.(sql|md|log|zip|gz|ini|sh|bak)$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(app|storage|tests|docs|brand/source)(/|$) - [F,L]
+
+# Friendly addresses. Every one also works as plain file.php?query, so the
+# site runs without rewrites (Settings > Site > Friendly addresses).
+RewriteRule ^rewrite-check$ install/probe.php [L]
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$ robots.php [L]
+RewriteRule ^books/?$ shop.php?type=book [L,QSA]
+RewriteRule ^merchandise/?$ shop.php?type=merch [L,QSA]
+RewriteRule ^digital/?$ shop.php?type=digital [L,QSA]
+RewriteRule ^shop/?$ shop.php [L,QSA]
+RewriteRule ^collection/([a-z0-9-]+)/?$ shop.php?collection=$1 [L,QSA]
+RewriteRule ^product/([a-z0-9-]+)/?$ product.php?slug=$1 [L,QSA]
+RewriteRule ^videos/?$ videos.php [L,QSA]
+RewriteRule ^video/([A-Za-z0-9_-]+)/?$ video.php?id=$1 [L,QSA]
+RewriteRule ^articles/?$ articles.php [L,QSA]
+RewriteRule ^article/([a-z0-9-]+)/?$ article.php?slug=$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9-]+)/?$ page.php?slug=$1 [L,QSA]
+# Anything else that does not exist: old addresses are looked up in Redirects.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]
+</IfModule>

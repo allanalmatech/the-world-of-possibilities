@@ -1,0 +1,1 @@
+<svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="m-sun" d="M12 34a20 20 0 0 1 40 0z"/><path class="m-ray" d="M32 4v6M11.500 12.500l4.300 4.300M52.500 12.500l-4.300 4.300"/><path class="m-book" d="M32 40C25 35 15 33.500 4 34v20c11-.5 21 1 28 6 7-5 17-6.500 28-6V34c-11-.5-21 1-28 6z"/><path class="m-fold" d="M32 40v20"/></svg>

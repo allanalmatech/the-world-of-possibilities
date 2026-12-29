@@ -1,0 +1,1 @@
+<?= section_open($b, 's-faq', $id) . section_head($b) ?><div class="faq"><?php foreach ($b['items'] as $i): ?><details><summary><?= e($i['q']) ?></summary><div class="prose"><?= rich($i['a']) ?></div></details><?php endforeach ?></div></div></section>

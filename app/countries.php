@@ -1,0 +1,5 @@
+<?php
+$list = 'AE United Arab Emirates|GB United Kingdom|US United States|AU Australia|AT Austria|BH Bahrain|BD Bangladesh|BE Belgium|BR Brazil|BG Bulgaria|CA Canada|CN China|HR Croatia|CY Cyprus|CZ Czechia|DK Denmark|EG Egypt|EE Estonia|ET Ethiopia|FI Finland|FR France|DE Germany|GH Ghana|GR Greece|HK Hong Kong|HU Hungary|IS Iceland|IN India|ID Indonesia|IQ Iraq|IE Ireland|IT Italy|JM Jamaica|JP Japan|JO Jordan|KE Kenya|KW Kuwait|LV Latvia|LB Lebanon|LT Lithuania|LU Luxembourg|MY Malaysia|MV Maldives|MT Malta|MU Mauritius|MX Mexico|MA Morocco|NP Nepal|NL Netherlands|NZ New Zealand|NG Nigeria|NO Norway|OM Oman|PK Pakistan|PH Philippines|PL Poland|PT Portugal|QA Qatar|RO Romania|RW Rwanda|SA Saudi Arabia|RS Serbia|SG Singapore|SK Slovakia|SI Slovenia|ZA South Africa|KR South Korea|ES Spain|LK Sri Lanka|SE Sweden|CH Switzerland|TW Taiwan|TZ Tanzania|TH Thailand|TT Trinidad and Tobago|TN Tunisia|TR Türkiye|UG Uganda|UA Ukraine|VN Vietnam|ZM Zambia|ZW Zimbabwe';
+$out = [];
+foreach (explode('|', $list) as $c) $out[substr($c, 0, 2)] = substr($c, 3);
+return $out;

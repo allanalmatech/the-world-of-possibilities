@@ -1,0 +1,2 @@
+<?php $list = rows("SELECT * FROM testimonials WHERE status='published' ORDER BY sort, id LIMIT " . (int)$b['limit']); if (!$list && $b['empty_text'] === '') return;
+echo section_open($b, 's-quotes', $id) . section_head($b); ?><?php if ($list): ?><ul class="quotes"><?php foreach ($list as $q): ?><li><blockquote><p><?= e($q['quote']) ?></p></blockquote><p class="who"><strong><?= e($q['name']) ?></strong><?= $q['role'] ? ', ' . e($q['role']) : '' ?></p></li><?php endforeach ?></ul><?php else: ?><p class="empty"><?= e($b['empty_text']) ?></p><?php endif ?></div></section>

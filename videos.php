@@ -1,0 +1,5 @@
+<?php
+require __DIR__ . '/app/bootstrap.php';
+$cats = rows("SELECT * FROM categories WHERE kind='video' AND id IN (SELECT category_id FROM videos WHERE status='published') ORDER BY sort, name"); $cat = null; foreach ($cats as $c) if ($c['slug'] === input('category')) $cat = $c;
+$pls = rows("SELECT p.* FROM playlists p WHERE EXISTS (SELECT 1 FROM playlist_videos x JOIN videos v ON v.id=x.video_id WHERE x.playlist_id=p.id AND v.status='published') ORDER BY sort, title"); $pl = null; foreach ($pls as $x) if ((int)$x['id'] === input_int('playlist')) $pl = $x;
+render_page('listing', ['title' => $pl['title'] ?? $cat['name'] ?? t('videos.title'), 'intro' => t('videos.intro'), 'canonical' => url('videos', $pl ? ['playlist' => $pl['id']] : ($cat ? ['category' => $cat['slug']] : [])), 'cats' => $cats, 'cat' => $cat, 'pls' => $pls, 'pl' => $pl, 'route' => 'videos', 'res' => videos(['category' => $cat['id'] ?? null, 'playlist' => $pl['id'] ?? null, 'page' => max(1, input_int('page', 1))]), 'cards' => 'video_cards', 'empty' => t('videos.empty'), 'sub' => setting('youtube.channel_url')]);

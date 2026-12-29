@@ -1,0 +1,1 @@
+<section class="sec s-cta"><div class="wrap"><h1><?= e(t('notfound.title')) ?></h1><p class="lead"><?= e(t('notfound.text')) ?></p><?= view('search_box', ['q' => '']) ?><p class="btns"><a class="btn" href="<?= url('home') ?>"><?= e(t('notfound.home')) ?></a><a class="btn line" href="<?= url('book') ?>"><?= e(t('cart.browse')) ?></a></p></div></section>

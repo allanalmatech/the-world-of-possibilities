@@ -1,0 +1,7 @@
+<section class="sec"><div class="wrap slim"><h1><?= e($title) ?></h1><?php if (isset($err['form'])): ?><p class="flash bad" role="alert"><?= e($err['form']) ?></p><?php endif ?>
+<form method="post" novalidate><?= csrf_field() ?><input type="hidden" name="to" value="<?= e($to) ?>"><?php if ($mode === 'reset'): ?><input type="hidden" name="t" value="<?= e($t) ?>"><?php endif ?>
+<?php if ($mode === 'register') echo field_html('name', t('checkout.name'), 'text', $v['name'], $err['name'] ?? null, ['autocomplete' => 'name']);
+if ($mode !== 'reset') echo field_html('email', t('checkout.email'), 'email', $v['email'] ?? '', $err['email'] ?? null, ['autocomplete' => 'email']);
+if ($mode !== 'forgot') echo field_html('password', t($mode === 'reset' ? 'account.new_password' : 'account.password'), 'password', '', $err['password'] ?? null, ['autocomplete' => $mode === 'login' ? 'current-password' : 'new-password'] + ($mode === 'login' ? [] : ['help' => t('account.password_help')])); ?>
+<button class="btn big wide"><?= e(t(['login' => 'account.login', 'register' => 'account.register', 'forgot' => 'account.reset_send', 'reset' => 'account.save'][$mode])) ?></button></form>
+<p class="alt"><?php if ($mode === 'login'): ?><a href="<?= url('account/forgot') ?>"><?= e(t('account.forgot')) ?></a> <a href="<?= e(url('account/register', ['to' => $to])) ?>"><?= e(t('account.register')) ?></a><?php else: ?><a href="<?= url('account/login') ?>"><?= e(t('account.login')) ?></a><?php endif ?></p></div></section>

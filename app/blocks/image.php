@@ -1,0 +1,1 @@
+<?php if (!$b['image']) return; $h = link_href($b['link']); ?><section class="sec s-image size-<?= e($b['size']) ?>" id="<?= e($id) ?>"><figure class="wrap"><?= $h ? '<a href="' . e($h) . '">' : '' ?><?= img($b['image']) ?><?= $h ? '</a>' : '' ?><?php if ($b['caption'] !== ''): ?><figcaption><?= e($b['caption']) ?></figcaption><?php endif ?></figure></section>

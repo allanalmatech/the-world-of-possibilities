@@ -1,0 +1,5 @@
+<?php
+/** Finishes an update after new files are uploaded. Runs only the migrations that have not run; never touches settings or content. */
+require dirname(__DIR__) . '/app/bootstrap.php'; require_admin('backup'); $p = pending_migrations();
+if (is_post() && $p) { try { $r = run_migrations(); audit('update', 'site', '', implode(', ', $r)); flash('Update finished.'); redirect(admin_url('index')); } catch (Throwable $x) { app_log('update: ' . $x->getMessage()); flash('The update stopped: ' . $x->getMessage() . '. Your data is safe. Fix the cause and run it again; it continues from the same step.', 'error'); redirect(admin_url('update')); } }
+admin_page('Update', $p ? '<div class="panel"><p>' . count($p) . ' database change' . (count($p) > 1 ? 's' : '') . ' to make: ' . e(implode(', ', array_map('basename', $p))) . '.</p><p><a href="' . admin_url('backup') . '">Make a backup first.</a></p>' . btn_post('Run the update', ['do' => 'run'], 'btn main', 'Have you made a backup?') . '</div>' : '<p>Everything is up to date. Version ' . APP_VERSION . '.</p>');

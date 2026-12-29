@@ -1,0 +1,3 @@
+<?php
+require dirname(__DIR__) . '/app/bootstrap.php'; require_admin('team'); $r = paginate('SELECT l.*, a.name FROM audit_log l LEFT JOIN admins a ON a.id=l.admin_id ORDER BY l.id DESC', [], max(1, input_int('page', 1)), 60);
+$h = '<div class="scroll"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr></thead><tbody>'; foreach ($r['rows'] as $x) $h .= '<tr><td>' . local_date($x['created_at'], 'j M Y, H:i') . '</td><td>' . e($x['name'] ?? 'Site') . '</td><td>' . e(ucfirst(str_replace('_', ' ', $x['action'])) . ' ' . $x['entity'] . ' ' . $x['entity_id']) . '</td><td>' . e(mb_strimwidth($x['detail'], 0, 200, '…')) . '</td></tr>'; admin_page('Activity', $h . '</tbody></table></div>' . pager($r));

@@ -1,0 +1,11 @@
+# Installation-specific settings and generated data
+app/local.php
+storage/*
+!storage/.htaccess
+!storage/index.php
+uploads/*
+!uploads/.htaccess
+*.log
+
+# Private configuration if a private folder is placed alongside the site
+config.php

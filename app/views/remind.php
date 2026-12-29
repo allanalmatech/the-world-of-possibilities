@@ -1,0 +1,2 @@
+<section class="sec s-cta"><div class="wrap narrow"><?php if ($mode === 'stopped' || $mode === 'gone'): ?><h1><?= e(t($mode === 'stopped' ? 'reminder.stopped' : 'news.bad_link')) ?></h1><p><a class="btn" href="<?= url('home') ?>"><?= e(t('notfound.home')) ?></a></p>
+<?php else: ?><h1><?= e(t($mode === 'stop' ? 'reminder.stop' : 'reminder.open_title')) ?></h1><form method="post"><?= $mode === 'open' ? csrf_field() : '' ?><button class="btn big"><?= e(t($mode === 'stop' ? 'reminder.stop' : 'reminder.open')) ?></button></form><?php endif ?></div></section>

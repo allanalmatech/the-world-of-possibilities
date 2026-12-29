@@ -1,0 +1,4 @@
+<div class="page-head"><div class="wrap"><h1><?= e(t('search.title')) ?></h1><?= view('search_box', ['q' => $q]) ?></div></div><div class="wrap results">
+<?php if ($q !== '' && !array_filter($r)): ?><p class="empty" role="status"><?= e(t('search.none', ['q' => $q])) ?></p><?php endif ?>
+<?php if ($r['products']): ?><h2><?= e(t('search.products')) ?></h2><?= product_shelf($r['products']) ?><?php endif ?><?php if ($r['articles']): ?><h2><?= e(t('search.articles')) ?></h2><?= view('article_cards', ['list' => $r['articles']]) ?><?php endif ?><?php if ($r['videos']): ?><h2><?= e(t('search.videos')) ?></h2><?= view('video_cards', ['list' => $r['videos']]) ?><?php endif ?>
+<?php if ($r['pages']): ?><h2><?= e(t('search.pages')) ?></h2><ul><?php foreach ($r['pages'] as $p): ?><li><a href="<?= e(url('page', ['slug' => $p['slug']])) ?>"><?= e($p['title']) ?></a></li><?php endforeach ?></ul><?php endif ?></div>

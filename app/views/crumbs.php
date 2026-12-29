@@ -1,0 +1,1 @@
+<?php if ($crumbs): ?><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="<?= url('home') ?>"><?= e(t('breadcrumb.home')) ?></a></li><?php foreach ($crumbs as [$l, $h]): ?><li><a href="<?= e($h) ?>"><?= e($l) ?></a></li><?php endforeach ?></ol></nav><?php endif ?>

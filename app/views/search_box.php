@@ -1,0 +1,1 @@
+<form class="searchbox inline" role="search" action="<?= url('search') ?>"><label class="vh" for="q"><?= e(t('search.label')) ?></label><input id="q" type="search" name="q" value="<?= e($q) ?>" placeholder="<?= e(t('search.label')) ?>"><button class="btn"><?= e(t('search')) ?></button></form>

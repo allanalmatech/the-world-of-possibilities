@@ -1,0 +1,1 @@
+<section class="hero lay-split bg-primary soon"><div class="wrap"><div class="hero-text"><p class="eyebrow"><?= e(theme()['site_name']) ?></p><h1><?= e(t('soon.title')) ?></h1><p class="lead"><?= e(t('soon.text')) ?></p></div><div class="hero-art"><?= view('hero_art') ?></div></div></section>

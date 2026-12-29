@@ -1,0 +1,1 @@
+<?= section_open($b, 's-cta', $id) ?><h2><?= e($b['heading']) ?></h2><?php if ($b['text'] !== ''): ?><p class="lead"><?= nl2br(e($b['text'])) ?></p><?php endif ?><p class="btns"><?= button($b['button_label'], $b['button_link']) . button($b['second_label'], $b['second_link'], 'btn line') ?></p></div></section>
