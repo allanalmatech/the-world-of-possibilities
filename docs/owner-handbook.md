@@ -119,6 +119,8 @@ Never share a sign-in. **Activity** shows who changed what.
 
 ## If something goes wrong
 
+If the dashboard says your web server needs a change, open **Server check** and send the rules shown there to whoever runs your hosting.
+
 - **A connection shows "to look at":** open it from Integrations. The reason is beside each item, with a button to try again.
 - **A refund says to check with the provider:** look for it in their dashboard, then press **It went through** or **It did not**.
 - **Emails do not arrive:** open Integrations and look at Recent email. Failed ones can be sent again.

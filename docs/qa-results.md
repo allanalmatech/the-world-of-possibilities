@@ -1,5 +1,22 @@
 # Test results
 
+## Version 1.1.1, 30 December 2026
+
+Nginx 1.24 with PHP-FPM 8.3.6, and Apache 2.4.58, both with MariaDB 10.11.14, in Chromium, on a local machine. **Not run on the live test site.**
+
+| What was run | Result |
+|---|---|
+| Fresh install on Nginx in the main folder and in a subfolder, with the rules, and on Apache | Pass |
+| 26 private, disguised or script addresses closed; real pictures, certificate renewal files, robots and sitemap open | Pass on all three |
+| Friendly addresses, unknown addresses (404) and saved redirects | Pass on all three |
+| Nginx without the rules: setup refuses an open private folder; Server check reports each open item and the dashboard warns | Pass |
+| A 1.1.0 site updated to 1.1.1 with its content kept | Pass |
+| Page editing, shop and checkout with practice payments, accounts, and security scripts, on Nginx with the rules | Pass. One script checks a redirect before publishing has finished and sometimes fails; the redirect itself was confirmed by hand |
+
+Provider connections were not run again, because their code did not change.
+
+## Version 1.1.0
+
 Run on 29 December 2026 against fresh installs of version 1.1.0, on PHP 8.3.6, MariaDB 10.11.14 and Apache 2.4.58, in a Chromium browser. Only guides were edited after this run. The scripts are in the source copy, in `tests/`.
 
 One payment gateway run stopped part way because the test server still held an old settings file. It was run again after a short wait and passed. The website itself was not changed.

@@ -56,6 +56,10 @@ Pages, articles, menus, shared areas, reusable blocks and the theme are all rows
 - Payment, email and YouTube keys are encrypted in the database with a key kept in `config.php`.
 - Download and order links are signed and expire.
 
+## Web server rules
+
+`.htaccess` (Apache, LiteSpeed) and `docs/nginx-rules.conf` (Nginx) hold the same list. Change both together. `app/lib/server.php` checks the result from the web side, daily and on demand, by asking the site for its own private files. It judges by what comes back, not by the status code. Where Nginx sends unknown addresses to `index.php`, that file hands them to `404.php`.
+
 ## Extension points
 
 Audiobooks and teaching packs are digital products today. Series, characters and creators can use collections. Courses, workshops and memberships are not built; they would add their own tables and link to `products`, `customers` and `entitlements`.

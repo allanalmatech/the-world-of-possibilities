@@ -5,6 +5,7 @@
 Type keys into Settings yourself. Do not send them by email or chat.
 
 - [ ] cPanel hosting that meets the install guide, with HTTPS
+- [ ] Server check in the admin says Good on every line. On Nginx this needs the rules in the install guide
 - [ ] Stripe: secret key and webhook signing secret, for sandbox and live
 - [ ] PayPal: client ID, secret and webhook ID, for sandbox and live
 - [ ] A UAE card gateway: choose Telr, PayTabs or Checkout.com, get approved, and note its keys. All three are ready to connect; you need only one
