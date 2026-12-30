@@ -26,7 +26,7 @@ function origin(): string { $u = parse_url((string)config('base_url')); return $
 function abs_url(string $path): string { return preg_match('~^https?://~', $path) ? $path : origin() . $path; }
 function asset(string $file): string { $f = ROOT . "/assets/$file"; return base_path() . "/assets/$file?v=" . (is_file($f) ? filemtime($f) : APP_VERSION); }
 
-/** Address of a public screen. Works with or without Apache rewrites. */
+/** Address of a public screen. Works with or without server rewrites. */
 function url(string $route, array $q = []): string {
     static $pretty = ['home' => '', 'shop' => 'shop', 'book' => 'books', 'merch' => 'merchandise', 'digital' => 'digital', 'videos' => 'videos', 'articles' => 'articles'];
     static $files = ['book' => 'shop.php?type=book', 'merch' => 'shop.php?type=merch', 'digital' => 'shop.php?type=digital', 'home' => ''];

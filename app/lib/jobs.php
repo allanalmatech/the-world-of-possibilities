@@ -11,6 +11,7 @@ function job_list(): array {
         'marketing' => ['Keep Mailchimp up to date', 1800, 'job_marketing'],
         'loyalty' => ['Let unused points lapse', 86400, 'job_loyalty_expire'],
         'youtube' => ['Bring in YouTube videos', 3600 * (int)setting('youtube.sync_hours'), 'youtube_sync'],
+        'server' => ['Check that private files are closed to the web', 86400, 'job_server_check'],
         'tidy' => ['Remove old sessions, carts, tokens and logs', 86400, 'job_tidy'],
     ];
 }
